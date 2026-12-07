@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { RobotConfig } from "./config.js";
 import { FanucRobotRegistry } from "./fanuc/registry.js";
 import { registerIoRegisterTools } from "./io-register-tools.js";
+import { registerFrameTools } from "./frame-tools.js";
 import { registerOperationsTools } from "./operations-tools.js";
 import { registerProgramTools } from "./program-tools.js";
 import { registerStatusTools } from "./status-tools.js";
@@ -28,5 +29,6 @@ export function createFanucServer(input: RobotConfig | RobotConfig[], registry?:
   registerIoRegisterTools(server, robots);
   registerOperationsTools(server, robots);
   registerProgramTools(server, robots);
+  registerFrameTools(server, robots);
   return server;
 }

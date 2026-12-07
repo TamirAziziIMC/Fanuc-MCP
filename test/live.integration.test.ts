@@ -47,7 +47,7 @@ describe.skipIf(!live)("WAREHOUSE live read-only MCP acceptance", () => {
     const programs = await read("fanuc_list_programs", { limit: 5 });
     expect(programs.programs).toHaveLength(5);
     const names = await client.listTools();
-    expect(names.tools).toHaveLength(11);
+    expect(names.tools).toHaveLength(12);
     expect(names.tools.every((tool) => tool.annotations?.readOnlyHint === true)).toBe(true);
   });
   it("reads a selected indexed TP program listing without executing it", async () => {

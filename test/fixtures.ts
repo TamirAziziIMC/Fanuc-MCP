@@ -96,10 +96,36 @@ export const programsHtml = `<h1>TP Program files</h1><table>
 <tr><td>DATA.DF</td><td>N/A</td><td>Default data</td></tr>
 </table>`;
 
+export const framesHtml = `<pre>[*SYSTEM*]$MNUFRAME Storage: SHADOW Access: RW : ARRAY[1,9] OF POSITION
+[1,1] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,2] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,3] = Group: 1 Config: N D B, 0, 0, 0 X: 100.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,4] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,5] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,6] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,7] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,8] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,9] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[*SYSTEM*]$MNUFRAMENUM Storage: SHADOW Access: RW : ARRAY[1] OF BYTE
+[1] = 0
+[*SYSTEM*]$MNUTOOL Storage: SHADOW Access: RW : ARRAY[1,10] OF POSITION
+[1,1] = Group: 1 Config: N D B, 0, 0, 0 X: -99.800 Y: 130.100 Z: 186.500 W: -180.000 P: -1.000 R: -142.500
+[1,2] = Group: 1 Config: N D B, 0, 0, 0 X: 99.800 Y: -130.100 Z: 186.500 W: 180.000 P: 0.000 R: 37.500
+[1,3] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,4] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,5] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,6] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,7] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,8] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,9] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[1,10] = Group: 1 Config: N D B, 0, 0, 0 X: 0.000 Y: 0.000 Z: 0.000 W: 0.000 P: 0.000 R: 0.000
+[*SYSTEM*]$MNUTOOLNUM Storage: SHADOW Access: RW : ARRAY[1] OF BYTE
+[1] = 3</pre>`;
+
 export function fixtureMap(): Record<ReadonlyEndpoint, string> {
   return {
     summary: summaryHtml, position: positionHtml, tasks: tasksHtml, io: ioHtml,
     stopSignals: stopSignalsHtml, alarms: alarmsHtml, numericRegisters: numericRegistersHtml,
-    positionRegisters: positionRegistersHtml, programs: programsHtml,
+    positionRegisters: positionRegistersHtml, frames: framesHtml, programs: programsHtml,
   };
 }

@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { parseAlarms } from "../src/fanuc/parsers/alarms.js";
+import { parseFrames } from "../src/fanuc/parsers/frames.js";
 import { parsePrograms, parseTasks } from "../src/fanuc/parsers/programs.js";
 import { parsePositionRegisters } from "../src/fanuc/parsers/registers.js";
-import { alarmsHtml, fixturePage, positionRegistersHtml, programsHtml, tasksHtml } from "./fixtures.js";
+import { alarmsHtml, fixturePage, framesHtml, positionRegistersHtml, programsHtml, tasksHtml } from "./fixtures.js";
 
 describe("task and alarm parsers", () => {
   it("parses running, paused, and historical task states", () => {
@@ -42,5 +43,23 @@ describe("position registers and TP listings", () => {
       { name: "PICK", comment: "Pick part", asciiListingAvailable: true },
       { name: "PROTECTED", comment: "Listing unavailable", asciiListingAvailable: false },
     ]);
+  });
+});
+
+describe("tool and user frame parser", () => {
+  it("reports declared, active and populated frame counts", () => {
+    const page = parseFrames(fixturePage("frames", framesHtml));
+    expect(page.warnings).toEqual([]);
+    expect(page.data.toolFrames).toMatchObject({ variable: "MNUTOOL", declaredCount: 10, activeCount: 3, populatedCount: 2 });
+    expect(page.data.toolFrames.frames).toHaveLength(10);
+    expect(page.data.toolFrames.frames[0]).toMatchObject({ group: 1, index: 1, populated: true });
+    expect(page.data.toolFrames.frames[2]).toMatchObject({ index: 3, populated: false });
+    expect(page.data.userFrames).toMatchObject({ variable: "MNUFRAME", declaredCount: 9, activeCount: 0, populatedCount: 1 });
+    expect(page.data.userFrames.frames).toHaveLength(9);
+  });
+
+  it("warns when a declared frame section is missing", () => {
+    const page = parseFrames(fixturePage("frames", framesHtml.replace("$MNUFRAME Storage", "$MNUFRAMEX Storage")));
+    expect(page.warnings.some((warning) => warning.includes("MNUFRAME"))).toBe(true);
   });
 });

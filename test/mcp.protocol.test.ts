@@ -20,8 +20,8 @@ describe("MCP tools", () => {
     const result = await client.listTools();
     expect(result.tools.map((tool) => tool.name).sort()).toEqual([
       "fanuc_get_io", "fanuc_get_numeric_registers", "fanuc_get_position", "fanuc_get_position_registers",
-      "fanuc_get_stop_signals", "fanuc_get_summary", "fanuc_list_alarms", "fanuc_list_programs",
-      "fanuc_list_robots", "fanuc_list_tasks", "fanuc_read_tp_program",
+      "fanuc_get_stop_signals", "fanuc_get_summary", "fanuc_get_tool_frames", "fanuc_list_alarms",
+      "fanuc_list_programs", "fanuc_list_robots", "fanuc_list_tasks", "fanuc_read_tp_program",
     ]);
     for (const tool of result.tools) {
       expect(tool.annotations?.readOnlyHint).toBe(true);

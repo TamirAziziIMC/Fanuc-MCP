@@ -50,3 +50,10 @@ export const ioSignal = z.object({
 export const program = z.object({
   name: z.string(), comment: z.string(), asciiListingAvailable: z.boolean(), tasks: z.array(task),
 });
+export const frameDefinition = z.object({
+  group: z.number().int(), index: z.number().int(), cartesian, populated: z.boolean(),
+});
+export const frameSet = z.object({
+  variable: z.string(), declaredCount: z.number().int().nullable(), activeCount: z.number().int().nullable(),
+  frames: z.array(frameDefinition), populatedCount: z.number().int(),
+});

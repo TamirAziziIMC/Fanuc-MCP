@@ -102,6 +102,7 @@ Use `fanuc_list_robots` to obtain the `robotId` required by all other tools. Thi
 | `fanuc_list_alarms` | Alarm history and FANUC `act` markers. Supports active-marker/category/code filters and bounded results. |
 | `fanuc_get_numeric_registers` | Numeric register values and comments from a bounded range. |
 | `fanuc_get_position_registers` | Position-register group/index, comments, and Cartesian/joint representations. |
+| `fanuc_get_tool_frames` | Tool-frame and user-frame definitions (`$MNUTOOL`, `$MNUFRAME`) with declared, active, and populated counts. |
 | `fanuc_list_programs` | TP names, comments, `.LS` availability, and associated task state. Index reads only; no executable downloads. |
 | `fanuc_read_tp_program` | Bounded ASCII `.LS` source for one selected robot/name, with file/line counts and continuation metadata. |
 

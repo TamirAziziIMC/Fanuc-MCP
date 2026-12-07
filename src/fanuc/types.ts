@@ -91,3 +91,17 @@ export interface ProgramListing {
   asciiListingAvailable: boolean;
 }
 export interface ProgramInfo extends ProgramListing { tasks: RobotTask[] }
+
+export interface FrameDefinition {
+  group: number;
+  index: number;
+  cartesian: CartesianPosition;
+  populated: boolean;
+}
+export interface FrameSet {
+  variable: string;
+  declaredCount: number | null;
+  activeCount: number | null;
+  frames: FrameDefinition[];
+  populatedCount: number;
+}

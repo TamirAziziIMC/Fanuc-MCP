@@ -10,6 +10,7 @@ export const READ_ONLY_ROUTES = Object.freeze({
   alarms: "/MD/ERRALL.LS",
   numericRegisters: "/MD/NUMREG.VA",
   positionRegisters: "/MD/POSREG.VA",
+  frames: "/MD/SYSFRAME.VA",
   programs: "/MD/INDEX_TP.HTM",
 });
 export type ReadonlyEndpoint = keyof typeof READ_ONLY_ROUTES;

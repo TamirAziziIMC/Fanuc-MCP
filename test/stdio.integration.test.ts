@@ -31,7 +31,7 @@ describe("stdio transport contract", () => {
     client = new Client({ name: "stdio-test-client", version: "1.0.0" });
     try {
       await client.connect(transport);
-      expect((await client.listTools()).tools).toHaveLength(11);
+      expect((await client.listTools()).tools).toHaveLength(12);
       const result = payload(await client.callTool({ name: "fanuc_list_robots", arguments: {} }));
       expect(result.robots).toEqual([{ id: "warehouse", baseUrl: robot.baseUrl, access: "read-only", expectedHostname: null, units: { linear: null, angular: null } }]);
       expect(robot.requests).toHaveLength(0);
