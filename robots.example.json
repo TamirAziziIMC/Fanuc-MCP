@@ -1,0 +1,19 @@
+{
+  "robots": [
+    {
+      "id": "warehouse",
+      "baseUrl": "http://192.168.1.11",
+      "expectedHostname": "WAREHOUSE"
+    },
+    {
+      "id": "cell-2",
+      "baseUrl": "http://192.0.2.12",
+      "expectedHostname": "CELL-2"
+    },
+    {
+      "id": "cell-3",
+      "baseUrl": "http://192.0.2.13",
+      "expectedHostname": "CELL-3"
+    }
+  ]
+}

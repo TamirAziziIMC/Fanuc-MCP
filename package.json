@@ -1,0 +1,29 @@
+{
+  "name": "fanuc-mcp",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Read-only multi-robot MCP server for FANUC diagnostics and ASCII TP program listings",
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx --watch --env-file-if-exists=.env src/index.ts",
+    "start": "node --env-file-if-exists=.env dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --exclude test/live.integration.test.ts",
+    "test:watch": "vitest --exclude test/live.integration.test.ts",
+    "test:live": "vitest run test/live.integration.test.ts --testTimeout=60000",
+    "check": "tsc --noEmit && tsc -p tsconfig.build.json && vitest run --exclude test/live.integration.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "node-html-parser": "^6.1.13",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

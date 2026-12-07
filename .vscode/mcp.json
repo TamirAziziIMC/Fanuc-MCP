@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "fanuc": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "--env-file-if-exists=${workspaceFolder}\\.env",
+        "${workspaceFolder}\\dist\\index.js"
+      ]
+    }
+  }
+}

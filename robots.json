@@ -1,0 +1,9 @@
+{
+  "robots": [
+    {
+      "id": "warehouse",
+      "baseUrl": "http://192.168.1.11",
+      "expectedHostname": "WAREHOUSE"
+    }
+  ]
+}
